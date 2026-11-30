@@ -122,8 +122,8 @@ h2.ptitle{font-size:clamp(1.25rem,4.5vw,1.55rem)}
 .card .ico{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--primary-weak);
   color:var(--primary);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.95rem}
 .card .mid{flex:1;min-width:0}
-.card .nm{font-weight:600;font-size:.95rem;line-height:1.25}
-.card .mt{color:var(--muted);font-size:.78rem;margin-top:.12rem;font-variant-numeric:tabular-nums}
+.card .nm{display:block;font-weight:600;font-size:.95rem;line-height:1.25}
+.card .mt{display:block;color:var(--muted);font-size:.78rem;margin-top:.12rem;font-variant-numeric:tabular-nums}
 .card .arw{color:var(--muted);flex-shrink:0;font-size:1.1rem}
 
 .rows{display:flex;flex-direction:column;gap:.5rem}

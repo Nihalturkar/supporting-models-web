@@ -48,17 +48,28 @@ To point the app at a different server or a proxy, change `API_BASE` in `js/conf
 
 ## Running it
 
-Because the app uses ES modules and `fetch`, open it through a **web server**, not by
-double-clicking `index.html` (a `file://` page can't load modules or fetch).
+**Don't double-click `index.html`.** A `file://` page can't load ES modules or `fetch`, so
+nothing shows. Run it through a server.
+
+### Recommended: the bundled dev server (one command, no CORS issues)
 
 ```bash
-# any one of these, from the project folder:
-python -m http.server 5173        # then open http://localhost:5173
-# or
-npx serve .
-# or
-php -S localhost:5173
+node server.js            # then open http://localhost:5173
 ```
+
+`server.js` has **zero dependencies** (built-in Node only). It serves the files *and* proxies
+`/api/*` to `combosupport.in` server-side, so the browser never makes a cross-origin request
+and CORS can't block it. On `localhost` the app auto-detects this and uses the proxy. **This is
+the way to run it locally.**
+
+### Plain static server (will hit CORS locally)
+
+```bash
+python -m http.server 5173     # or:  npx serve .  /  php -S localhost:5173
+```
+
+These serve the files but do **not** proxy, so the live fetch is blocked by CORS on localhost
+(see below). Use `node server.js` instead, or host on the same domain as the data.
 
 ### ⚠️ CORS — important
 

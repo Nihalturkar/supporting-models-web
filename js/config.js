@@ -1,10 +1,19 @@
 // Central configuration for the Combo Support catalog app.
 // Change API_BASE if you move the backend, or point it at a proxy.
 
+// Direct source of the live data (used in production).
+const DIRECT = "https://combosupport.in/wp-content/uploads/appdatanew/";
+
+// On localhost we route through the bundled dev proxy (`node server.js`) at /api/,
+// which fetches the data server-side so the browser never hits CORS.
+const host = location.hostname;
+const onLocalhost =
+  host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" ||
+  host === "10.0.2.2" || host.endsWith(".local") || location.protocol === "file:";
+
 export const CONFIG = {
-  // Source of the live data. Must be reachable from the browser (same origin,
-  // or a server that sends CORS headers — see README).
-  API_BASE: "https://combosupport.in/wp-content/uploads/appdatanew/",
+  // Reachable from the browser: same origin in production, or the dev proxy locally.
+  API_BASE: onLocalhost ? "/api/" : DIRECT,
 
   ENDPOINTS: {
     data: "data.php",        // { categories:[...], updates:[...] }
