@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Combo Support — mobile-repair spare-parts compatibility catalog. Browse by category and search models instantly.">
+  <title>Combo Support Catalog</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="progress" class="progress" hidden></div>
+
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home" aria-label="Combo Support home">
+        <span class="logo">CS</span>
+        <span class="brand-txt"><b>Combo Support</b><small>Spare-parts catalog</small></span>
+      </a>
+      <label class="search" id="searchWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search model, brand, category…" autocomplete="off" enterkeyhint="search" aria-label="Search catalog">
+        <button id="clearBtn" type="button" aria-label="Clear search">&times;</button>
+      </label>
+      <button class="icon-btn" id="refreshBtn" type="button" title="Refresh live data" aria-label="Refresh data">⟳</button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+    <div id="banner" class="banner" hidden></div>
+  </header>
+
+  <main id="app">
+    <div class="loading">
+      <div class="spinner"></div>
+      Loading live catalog…
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
