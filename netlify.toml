@@ -1,0 +1,13 @@
+# Netlify configuration — static site, no build step.
+
+[build]
+  publish = "."
+
+# Proxy the live data through Netlify (server-side), so the browser makes a
+# same-origin request to /api/* and CORS can never block it.
+# status = 200 makes this a rewrite/proxy, not a visible redirect.
+[[redirects]]
+  from = "/api/*"
+  to = "https://combosupport.in/wp-content/uploads/appdatanew/:splat"
+  status = 200
+  force = true
